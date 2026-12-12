@@ -31,6 +31,15 @@
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       color: #1e293b;
       overflow-x: hidden;
+      margin: 0;
+    }
+    /* Login Wrapper */
+    #loginView {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
     }
     /* Top Navbar */
     .top-navbar {
@@ -162,7 +171,7 @@
 <body>
 
   <!-- HALAMAN LOGIN -->
-  <div id="loginView" class="container d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+  <div id="loginView">
     <div class="card-panel" style="width: 100%; max-width: 410px; padding: 2rem;">
       <div class="text-center mb-4">
         <div class="brand-icon mx-auto mb-2" style="width:52px;height:52px;font-size:1.5rem;">
@@ -709,7 +718,7 @@
     }
 
     function initAppShell() {
-      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('loginView').style.setProperty('display', 'none', 'important');
       document.getElementById('appView').style.display = 'block';
       document.getElementById('navUserNama').innerText = currentUser.nama;
       document.getElementById('navUserRole').innerText = `${currentUser.peran} (${currentUser.kelasBinaan})`;
